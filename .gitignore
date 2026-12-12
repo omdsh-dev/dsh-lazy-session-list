@@ -151,3 +151,6 @@ vite.config.ts.timestamp-*
 # macOS and local SVG previews
 .DS_Store
 .preview/
+
+# TypeScript build outputs
+lib/

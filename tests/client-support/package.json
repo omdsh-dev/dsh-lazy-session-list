@@ -1,4 +1,5 @@
 {
+  "name": "dsh-lazy-session-list-client-support",
   "private": true,
   "type": "module",
   "dependencies": {
