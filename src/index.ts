@@ -1,25 +1,23 @@
 import { symbols, type Context } from '@deepseek-ai/cordis'
-import Schema from '@deepseek-ai/schemastery'
+import {
+  Config,
+  DEFAULT_LIST_PROJECTION_KEYS,
+  mountSettings,
+  readListProjectionKeys,
+  type LazySessionListConfig,
+} from './config.js'
 import type { SessionControllerLike, SessionListResult } from './host.js'
+
+export { Config, DEFAULT_LIST_PROJECTION_KEYS, readListProjectionKeys }
+export type { LazySessionListConfig }
 
 export const name = 'dsh-lazy-session-list'
 export const inject = ['sessionController']
 
-export const Config = Schema.object({
-  listProjectionKeys: Schema.array(Schema.string()).default([
-    'title', 'sessionListMetadata', 'subagentCatalog', 'agentPreset',
-  ]).description('Complete allowlist of projection keys retained in session/list; all other keys load per session.'),
-})
-
-/** Row config after schema resolution. */
-export interface LazySessionListConfig {
-  listProjectionKeys: string[]
-}
-
 /** Keep list indexes at the list boundary, after native authorization. */
-export function apply(ctx: Context, config: LazySessionListConfig): void {
+export function apply(ctx: Context, config: LazySessionListConfig = { listProjectionKeys: [...DEFAULT_LIST_PROJECTION_KEYS] }): void {
+  mountSettings(ctx)
   const controller = (ctx.sessionController as unknown as Record<symbol, SessionControllerLike>)[symbols.original] ?? ctx.sessionController
-  const retainedKeys = new Set(config.listProjectionKeys)
 
   ctx.effect(() => {
     const descriptor = Object.getOwnPropertyDescriptor(controller, 'list')
@@ -31,6 +29,8 @@ export function apply(ctx: Context, config: LazySessionListConfig): void {
       // original to the plugin or raw instance would lose per-session access checks.
       const result = await Reflect.apply(original, this, args) as SessionListResult
       if (!active) return result
+      // Read the live volatile allowlist per call so UI settings take effect immediately.
+      const retainedKeys = new Set(readListProjectionKeys(config))
       return {
         ...result,
         items: result.items.map(item => {

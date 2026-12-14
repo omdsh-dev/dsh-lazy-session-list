@@ -30,8 +30,13 @@ export interface SessionControllerLike {
   [key: string]: unknown
 }
 
+export interface SettingsServiceLike {
+  configure(options: { auto?: boolean }, fiber?: unknown): (() => void) | void
+}
+
 declare module '@deepseek-ai/cordis' {
   interface Context {
     sessionController: SessionControllerLike
+    settings: SettingsServiceLike
   }
 }

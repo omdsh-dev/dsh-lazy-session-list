@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title desc">
+  <title id="title">dsh-lazy-session-list 按需加载流程与实测体积对比</title>
+  <desc id="desc">展示列表只保留索引键、打开单会话按需加载的流程，以及 1,272 个会话样本 92.3% 的体积缩减对比。</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#444C56"/></marker>
+    <marker id="arrBrand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#58B4E8"/></marker>
+    <marker id="arrGoal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#34D399"/></marker>
+    <marker id="arrSub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/></marker>
+    <marker id="arrPtc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1279" height="539" rx="16" fill="#0D1117" stroke="#2D333B" stroke-width="1"/>
+  <text x="48" y="44" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="700" fill="#58B4E8" text-anchor="start" dominant-baseline="central" letter-spacing="1.1">LAZY LOADING &amp; MEASURED IMPACT</text>
+  <text x="48" y="76" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="28" font-weight="700" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">列表只拉轻量索引，点开会话再取完整详情</text>
+  <text x="48" y="108" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">独立于任意插件组合，不猜测第三方字段——未知与未来新增的 projection 默认全部延迟加载</text>
+  <rect x="48" y="158" width="366" height="134" rx="12" fill="#161B22" stroke="#244A66" stroke-width="1"/>
+  <rect x="66" y="176" width="134" height="24" rx="12" fill="#122636" stroke="#244A66" stroke-width="1"/>
+  <text x="133" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#58B4E8" text-anchor="middle" dominant-baseline="central">01 · 浏览会话列表</text>
+  <text x="66" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">POST /api/session/list</text>
+  <text x="66" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">仅保留白名单里的索引键（默认 4 个）</text>
+  <text x="66" y="270" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">不向列表内每个会话扇出详情请求</text>
+  <line x1="414" y1="225" x2="450" y2="225" stroke="#58B4E8" stroke-width="1.5" marker-end="url(#arrBrand)"/>
+  <rect x="456" y="158" width="366" height="134" rx="12" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <rect x="474" y="176" width="134" height="24" rx="12" fill="#1C2128" stroke="#2D333B" stroke-width="1"/>
+  <text x="541" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#F0F6FC" text-anchor="middle" dominant-baseline="central">02 · 点开单个会话</text>
+  <text x="474" y="220" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">原生接口按需补齐</text>
+  <text x="474" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">由宿主原生 history baseline 或单会话</text>
+  <text x="474" y="270" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">session/projections 提供全部完整字段</text>
+  <line x1="822" y1="225" x2="858" y2="225" stroke="#58B4E8" stroke-width="1.5" marker-end="url(#arrBrand)"/>
+  <rect x="864" y="158" width="368" height="134" rx="12" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <rect x="882" y="176" width="146" height="24" rx="12" fill="#10291A" stroke="#1F5234" stroke-width="1"/>
+  <text x="955" y="188" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="middle" dominant-baseline="central">03 · UI 设置页热更新</text>
+  <text x="882" y="220" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">随时增删保留键</text>
+  <text x="882" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13" font-weight="400" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">勾选原生键或添加自定义索引键，</text>
+  <text x="882" y="270" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12.5" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">保存后对下次列表请求即时生效，无需重启</text>
+  <rect x="48" y="316" width="1184" height="192" rx="12" fill="#161B22" stroke="#2D333B" stroke-width="1"/>
+  <text x="72" y="348" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">真实实例列表响应体积对比（1,272 个会话样本，隔离重放默认策略）</text>
+  <rect x="1058" y="335" width="150" height="26" rx="13" fill="#10291A" stroke="#1F5234" stroke-width="1"/>
+  <text x="1133" y="348" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="600" fill="#4ADE80" text-anchor="middle" dominant-baseline="central">解压 JSON -92.3%</text>
+  <text x="72" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" font-weight="500" fill="#9BA7B4" text-anchor="start" dominant-baseline="central">未启用插件（全量返回）</text>
+  <rect x="254" y="380" width="770" height="32" rx="6" fill="#2C1518" stroke="#5C262B" stroke-width="1"/>
+  <text x="1040" y="396" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" font-weight="600" fill="#F87171" text-anchor="start" dominant-baseline="central">9.33 MB（9,329,237 字节）</text>
+  <text x="72" y="444" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" font-weight="600" fill="#F0F6FC" text-anchor="start" dominant-baseline="central">启用默认 4 键索引</text>
+  <rect x="254" y="428" width="770" height="32" rx="6" fill="#1C2128" stroke="#2D333B" stroke-width="1"/>
+  <rect x="254" y="428" width="60" height="32" rx="6" fill="#58B4E8"/>
+  <text x="328" y="444" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="13.5" font-weight="600" fill="#58B4E8" text-anchor="start" dominant-baseline="central">0.72 MB（715,991 字节）</text>
+  <text x="72" y="486" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" font-weight="400" fill="#7D8998" text-anchor="start" dominant-baseline="central">另在 2,700 个会话的 DSH 实例上实测：列表 projection 键从 17 个缩至 4 个，解压 JSON 从 4.00 MB 降至 1.48 MB（-63%）；实际收益随会话数与插件数变化。</text>
+</svg>

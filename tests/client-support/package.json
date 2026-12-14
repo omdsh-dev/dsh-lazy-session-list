@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@deepseek-ai/dsh-client-store": "0.2.1-rc.2",
+    "@deepseek-ai/dsh-client-store": "0.3.0-rc.1",
     "zustand": "4.5.7",
     "immer": "10.1.1"
   }

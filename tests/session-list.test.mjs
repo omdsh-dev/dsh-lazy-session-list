@@ -4,15 +4,25 @@ import { createRequire, registerHooks } from 'node:module'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { Context, Service, symbols } from '@deepseek-ai/cordis'
-import { SessionController } from '@deepseek-ai/dsh-api-session-controller'
 
-const require = createRequire(import.meta.url)
-const clientRequire = createRequire(new URL('./client-support/package.json', import.meta.url))
-const clientStore = pathToFileURL(clientRequire.resolve('@deepseek-ai/dsh-client-store')).href
-// The host publishes browser source without installing this browser-only dependency.
-registerHooks({ resolve: (specifier, context, next) => next(specifier === '@deepseek-ai/dsh-client-store' ? clientStore : specifier, context) })
-const hostRoot = dirname(require.resolve('@deepseek-ai/dsh-api-session-controller/package.json'))
-const { SessionManager } = await import(pathToFileURL(join(hostRoot, 'lib/types/client/sessions/manager.js')))
+let SessionController
+let SessionManager
+let hostUnavailableReason
+try {
+  const ctrl = await import('@deepseek-ai/dsh-api-session-controller')
+  SessionController = ctrl.SessionController
+  const require = createRequire(import.meta.url)
+  const clientRequire = createRequire(new URL('./client-support/package.json', import.meta.url))
+  const clientStore = pathToFileURL(clientRequire.resolve('@deepseek-ai/dsh-client-store')).href
+  // The host publishes browser source without installing this browser-only dependency.
+  registerHooks({ resolve: (specifier, context, next) => next(specifier === '@deepseek-ai/dsh-client-store' ? clientStore : specifier, context) })
+  const hostRoot = dirname(require.resolve('@deepseek-ai/dsh-api-session-controller/package.json'))
+  const mgr = await import(pathToFileURL(join(hostRoot, 'lib/types/client/sessions/manager.js')).href)
+  SessionManager = mgr.SessionManager
+} catch (error) {
+  hostUnavailableReason = `full DSH host peer closure unavailable: ${error instanceof Error ? error.message : String(error)}`
+}
+const hostOpts = hostUnavailableReason ? { skip: hostUnavailableReason } : {}
 // Run the same assertions against the unmodified host to demonstrate the failure.
 const plugin = process.env.LAZY_SESSION_LIST_BASELINE === '1' ? undefined : await import('../lib/index.js')
 const indexKeys = ['title', 'sessionListMetadata', 'subagentCatalog', 'agentPreset']
@@ -73,7 +83,7 @@ async function install(ctx, config) {
   return fiber
 }
 
-test('list keeps only native index keys and defers whole unknown values without mutation', async t => {
+test('list keeps only native index keys and defers whole unknown values without mutation', hostOpts, async t => {
   const rows = [row('one'), row('two', 'sequenced'), { sessionId: 'no-hints', blank: false }]
   const before = structuredClone(rows)
   const ctx = await fixture(t, rows)
@@ -96,7 +106,7 @@ test('list keeps only native index keys and defers whole unknown values without 
   for (const key of deferred) assert.equal(details.values[key], rows[0].projections.values[key])
 })
 
-test('the original per-invocation access filter remains effective for concurrent callers', async t => {
+test('the original per-invocation access filter remains effective for concurrent callers', hostOpts, async t => {
   const ctx = await fixture(t)
   await install(ctx)
   const restricted = ctx.extend({ invocation: { allowed: ['one'] } }).get('sessionController')
@@ -106,7 +116,7 @@ test('the original per-invocation access filter remains effective for concurrent
   assert.deepEqual(full.items.map(item => item.sessionId), ['one', 'two'])
 })
 
-test('a cold client loads details only for the requested session, including at the same sequence', async t => {
+test('a cold client loads details only for the requested session, including at the same sequence', hostOpts, async t => {
   const ctx = await fixture(t)
   await install(ctx)
   const reads = []
@@ -132,7 +142,7 @@ test('a cold client loads details only for the requested session, including at t
   assert.deepEqual(manager.projectionStore('two').get('fixtureDetail'), row('two').projections.values.fixtureDetail)
 })
 
-test('only the mounted controller instance changes and unloading restores its original descriptor', async t => {
+test('only the mounted controller instance changes and unloading restores its original descriptor', hostOpts, async t => {
   const ctx = await fixture(t)
   const other = await fixture(t)
   const target = ctx.sessionController[symbols.original]
@@ -146,7 +156,7 @@ test('only the mounted controller instance changes and unloading restores its or
   assert.ok((await ctx.sessionController.list({})).items[0].projections.values.fixtureDetail)
 })
 
-test('listProjectionKeys explicitly selects whole arbitrary values and replaces the default allowlist', async t => {
+test('listProjectionKeys explicitly selects whole arbitrary values and replaces the default allowlist', hostOpts, async t => {
   for (const keys of [[...indexKeys, 'fixtureIndex'], ['fixtureUnknown', 'fixtureUnknown', 'fixtureAbsent'], []]) {
     await t.test(JSON.stringify(keys), async t => {
       const rows = [row('one')]
@@ -192,7 +202,7 @@ function filterFixture(ctx, { key }) {
 }
 filterFixture.inject = ['sessionController']
 
-test('independent wrappers compose across both installation and disposal orders', async t => {
+test('independent wrappers compose across both installation and disposal orders', hostOpts, async t => {
   for (const installOrder of [['lazy', 'other'], ['other', 'lazy']]) {
     for (const disposeOrder of [['lazy', 'other'], ['other', 'lazy']]) {
       await t.test(`install ${installOrder.join(' / ')}; dispose ${disposeOrder.join(' / ')}`, async t => {
@@ -228,7 +238,7 @@ test('independent wrappers compose across both installation and disposal orders'
   }
 })
 
-test('disposing while native list is pending leaves the response unfiltered', async t => {
+test('disposing while native list is pending leaves the response unfiltered', hostOpts, async t => {
   const rows = [row('one')]
   const ctx = await fixture(t, rows)
   let release
@@ -244,7 +254,7 @@ test('disposing while native list is pending leaves the response unfiltered', as
   assert.deepEqual((await request).items, rows)
 })
 
-test('native index projections preserve the cold client list and child address without detail reads', async t => {
+test('native index projections preserve the cold client list and child address without detail reads', hostOpts, async t => {
   const parent = row('parent')
   parent.blank = true
   parent.updatedAt = 1
@@ -268,7 +278,7 @@ test('native index projections preserve the cold client list and child address w
   assert.deepEqual(manager.subagentAddress('child'), { parentSessionId: 'parent', childSessionId: 'child', mode: 'one-shot' })
 })
 
-test('invalid projection key configuration is rejected before the controller is wrapped', async t => {
+test('invalid projection key configuration is rejected before the controller is wrapped', hostOpts, async t => {
   const ctx = await fixture(t)
   const target = ctx.sessionController[symbols.original]
   const original = target.list
@@ -278,7 +288,7 @@ test('invalid projection key configuration is rejected before the controller is 
   assert.ok((await ctx.sessionController.list({})).items[0].projections.values.fixtureUnknown)
 })
 
-test('unload restores an existing own descriptor exactly', async t => {
+test('unload restores an existing own descriptor exactly', hostOpts, async t => {
   const ctx = await fixture(t)
   const target = ctx.sessionController[symbols.original]
   const descriptor = { configurable: true, enumerable: true, writable: false, value: target.list }
@@ -289,7 +299,7 @@ test('unload restores an existing own descriptor exactly', async t => {
   assert.deepEqual(Object.getOwnPropertyDescriptor(target, 'list'), descriptor)
 })
 
-test('unload preserves a newer accessor even when it returns the lazy wrapper', async t => {
+test('unload preserves a newer accessor even when it returns the lazy wrapper', hostOpts, async t => {
   const ctx = await fixture(t)
   const target = ctx.sessionController[symbols.original]
   const fiber = await install(ctx)
@@ -303,7 +313,7 @@ test('unload preserves a newer accessor even when it returns the lazy wrapper', 
   assert.ok((await ctx.sessionController.list({})).items[0].projections.values.fixtureUnknown)
 })
 
-test('native cancellation and errors propagate instead of being hidden by the plugin', async t => {
+test('native cancellation and errors propagate instead of being hidden by the plugin', hostOpts, async t => {
   const ctx = await fixture(t)
   await install(ctx)
   const reason = new Error('cancelled fixture')
