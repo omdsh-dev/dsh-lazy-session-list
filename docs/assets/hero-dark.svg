@@ -3,36 +3,36 @@
   <desc id="desc">列表只留核心原生索引，完整详情点开会话按需加载。</desc>
   <defs>
     <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="122%">
-      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="rgba(0, 0, 0, 0.45)"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="rgba(0, 0, 0, 0.36)"/>
     </filter>
     <filter id="softShadow" x="-6%" y="-6%" width="112%" height="118%">
-      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="rgba(0, 0, 0, 0.45)"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="rgba(0, 0, 0, 0.36)"/>
     </filter>
-    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#52525B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#4A4F5C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#7AAAFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="arrowGoal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
     <marker id="arrowSub" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1,2 L8,5 L1,8" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
   </defs>
-  <rect x="0.5" y="0.5" width="1119" height="379" rx="20" fill="#09090B" stroke="#27272A" stroke-width="1"/>
-  <rect x="56" y="48" width="38" height="38" rx="11" fill="#0B1F2E" stroke="#164E63" stroke-width="1"/>
-  <g transform="translate(65,57) scale(0.833)" fill="none" stroke="#38BDF8" color="#38BDF8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></g>
-  <text x="108" y="67" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#B4B4BE" text-anchor="start" dominant-baseline="central">dsh-lazy-session-list</text>
-  <text x="56" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="32" font-weight="700" fill="#FAFAFA" text-anchor="start" dominant-baseline="central" letter-spacing="-0.6">会话再多，列表照样秒开</text>
-  <text x="56" y="178" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="15" font-weight="400" fill="#B4B4BE" text-anchor="start" dominant-baseline="central">列表只留核心原生索引，完整详情点开会话按需加载。</text>
-  <rect x="56" y="228" width="436" height="40" rx="10" fill="#141418" stroke="#27272A" stroke-width="1"/>
-  <text x="72" y="248" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#71717A" text-anchor="start" dominant-baseline="central">$</text>
-  <text x="87" y="248" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#E4E4E7" text-anchor="start" dominant-baseline="central">dsh plugin add github:omdsh-dev/dsh-lazy-session-list</text>
-  <text x="56" y="304" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#8E8E98" text-anchor="start" dominant-baseline="central">DSH 0.3.0-rc.1  ·  支持独立安装或随 Better DSH 装配</text>
-  <rect x="588" y="44" width="476" height="292" rx="16" fill="#111114" stroke="#27272A" stroke-width="1" filter="url(#cardShadow)"/>
-  <text x="616" y="76" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="13" font-weight="500" fill="#8E8E98" text-anchor="start" dominant-baseline="central">1,272 个真实会话列表响应实测</text>
-  <text x="616" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="54" font-weight="700" fill="#38BDF8" text-anchor="start" dominant-baseline="central" letter-spacing="-1.5">-92.3%</text>
-  <text x="818" y="126" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="16" font-weight="600" fill="#FAFAFA" text-anchor="start" dominant-baseline="central">9.33 MB  →  0.72 MB</text>
-  <text x="818" y="150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BE" text-anchor="start" dominant-baseline="central">解压 JSON 体积大幅减重</text>
-  <rect x="616" y="184" width="422" height="10" rx="5" fill="#18181B"/>
-  <rect x="616" y="184" width="34" height="10" rx="5" fill="#38BDF8"/>
-  <line x1="616" y1="218" x2="1038" y2="218" stroke="#1F1F23" stroke-width="1"/>
-  <rect x="616" y="238" width="36" height="36" rx="10" fill="#0B1F2E" stroke="#164E63" stroke-width="1"/>
-  <g transform="translate(625,247) scale(0.792)" fill="none" stroke="#38BDF8" color="#38BDF8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><path d="M4 17h16"/><circle cx="15" cy="17" r="2" fill="currentColor"/></g>
-  <text x="666" y="250" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="14" font-weight="600" fill="#FAFAFA" text-anchor="start" dominant-baseline="central">默认仅留 4 键 · 自带 UI 设置页热更新</text>
-  <text x="666" y="272" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#B4B4BE" text-anchor="start" dominant-baseline="central">其余字段点开会话按需加载，不改动原生权限过滤</text>
+  <rect x="0.5" y="0.5" width="1119" height="379" rx="20" fill="#111214" stroke="#2A2D34" stroke-width="1"/>
+  <rect x="56" y="48" width="38" height="38" rx="11" fill="#152238" stroke="#284574" stroke-width="1"/>
+  <g transform="translate(65,57) scale(0.833)" fill="none" stroke="#7AAAFF" color="#7AAAFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></g>
+  <text x="108" y="67" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15" font-weight="600" fill="#B0B5C2" text-anchor="start" dominant-baseline="central">dsh-lazy-session-list</text>
+  <text x="56" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="32" font-weight="700" fill="#ECEEF2" text-anchor="start" dominant-baseline="central" letter-spacing="-0.6">会话再多，列表照样秒开</text>
+  <text x="56" y="178" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="15" font-weight="400" fill="#B0B5C2" text-anchor="start" dominant-baseline="central">列表只留核心原生索引，完整详情点开会话按需加载。</text>
+  <rect x="56" y="228" width="436" height="40" rx="10" fill="#0D0E10" stroke="#2A2D34" stroke-width="1"/>
+  <text x="72" y="248" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#737988" text-anchor="start" dominant-baseline="central">$</text>
+  <text x="87" y="248" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="500" fill="#E4E6EB" text-anchor="start" dominant-baseline="central">dsh plugin add github:omdsh-dev/dsh-lazy-session-list</text>
+  <text x="56" y="304" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#878D9C" text-anchor="start" dominant-baseline="central">DSH 0.3.x  ·  Apache-2.0  ·  omdsh-dev 生态独立可选插件</text>
+  <rect x="588" y="44" width="476" height="292" rx="16" fill="#17181B" stroke="#2A2D34" stroke-width="1" filter="url(#cardShadow)"/>
+  <text x="616" y="76" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="13" font-weight="500" fill="#878D9C" text-anchor="start" dominant-baseline="central">1,272 个真实会话列表响应实测</text>
+  <text x="616" y="134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="50" font-weight="700" fill="#7AAAFF" text-anchor="start" dominant-baseline="central" letter-spacing="-1.4">-92.3%</text>
+  <text x="826" y="126" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="600" fill="#ECEEF2" text-anchor="start" dominant-baseline="central">9.33 MB  →  0.72 MB</text>
+  <text x="826" y="150" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#B0B5C2" text-anchor="start" dominant-baseline="central">解压 JSON 体积大幅减重</text>
+  <rect x="616" y="184" width="422" height="10" rx="5" fill="#1E2024"/>
+  <rect x="616" y="184" width="34" height="10" rx="5" fill="#7AAAFF"/>
+  <line x1="616" y1="218" x2="1038" y2="218" stroke="#22252B" stroke-width="1"/>
+  <rect x="616" y="238" width="36" height="36" rx="10" fill="#152238" stroke="#284574" stroke-width="1"/>
+  <g transform="translate(625,247) scale(0.792)" fill="none" stroke="#7AAAFF" color="#7AAAFF" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><path d="M4 17h16"/><circle cx="15" cy="17" r="2" fill="currentColor"/></g>
+  <text x="666" y="250" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="14" font-weight="600" fill="#ECEEF2" text-anchor="start" dominant-baseline="central">默认仅留 4 键 · 自带 UI 设置页热更新</text>
+  <text x="666" y="272" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="12.5" font-weight="400" fill="#B0B5C2" text-anchor="start" dominant-baseline="central">其余字段点开会话按需加载，不改动原生权限过滤</text>
 </svg>
