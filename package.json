@@ -1,6 +1,6 @@
 {
   "name": "dsh-lazy-session-list",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Keep a configurable native session-list index and defer other projections to per-session loading.",
   "license": "Apache-2.0",
   "repository": {
@@ -24,7 +24,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": ">=0.3.0-rc.1 <0.4.0"
+    "dsh": ">=0.4.0-rc.1 <0.5.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/build-client.mjs",
@@ -44,13 +44,13 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.20.0"
+    "@deepseek-ai/schemastery": "~3.21.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.1",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.1",
-    "@deepseek-ai/dsh-settings": "0.3.0-rc.1",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-client-locale": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-slots": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-settings": "0.4.0-rc.1",
     "@types/node": "24.19.2",
     "@types/react": "19.3.3",
     "esbuild": "0.25.0",
@@ -59,8 +59,8 @@
     "typescript": "5.9.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0",
-    "@deepseek-ai/dsh-api-session-controller": ">=0.3.0-rc.1 <0.4.0",
+    "@deepseek-ai/cordis": "~4.3.0",
+    "@deepseek-ai/dsh-api-session-controller": ">=0.4.0-rc.1 <0.5.0",
     "react": "^19.3.1"
   },
   "dsh": {

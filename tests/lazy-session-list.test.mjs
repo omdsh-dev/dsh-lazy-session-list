@@ -67,14 +67,14 @@ async function setupHost(t, rows = [row('one'), row('two', 'sequenced')]) {
   return ctx
 }
 
-test('DSH 0.3.0-rc.1 manifest contract and client export', () => {
+test('DSH 0.4.0-rc.1 manifest contract and client export', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.equal(pkg.name, 'dsh-lazy-session-list')
-  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.1 <0.4.0')
-  assert.equal(pkg.peerDependencies['@deepseek-ai/cordis'], '~4.2.0')
-  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-api-session-controller'], '>=0.3.0-rc.1 <0.4.0')
+  assert.equal(pkg.engines.dsh, '>=0.4.0-rc.1 <0.5.0')
+  assert.equal(pkg.peerDependencies['@deepseek-ai/cordis'], '~4.3.0')
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-api-session-controller'], '>=0.4.0-rc.1 <0.5.0')
   assert.equal(pkg.peerDependencies.react, '^19.3.1')
-  assert.equal(pkg.dependencies['@deepseek-ai/schemastery'], '~3.20.0')
+  assert.equal(pkg.dependencies['@deepseek-ai/schemastery'], '~3.21.0')
   assert.equal(pkg.exports['./client'], './lib/client.js')
   assert.equal(pkg.dsh.client.platform, 'web')
   assert.deepEqual(pkg.dsh.client.inject, [

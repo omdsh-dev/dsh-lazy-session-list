@@ -9,14 +9,19 @@ let SessionController
 let SessionManager
 let hostUnavailableReason
 try {
-  const ctrl = await import('@deepseek-ai/dsh-api-session-controller')
+  const hostBase = process.env.DSH_PACKAGE_ROOT ? dirname(process.env.DSH_PACKAGE_ROOT) : undefined
+  const ctrl = hostBase
+    ? await import(pathToFileURL(join(hostBase, 'dsh-api-session-controller/lib/index.js')).href)
+    : await import('@deepseek-ai/dsh-api-session-controller')
   SessionController = ctrl.SessionController
   const require = createRequire(import.meta.url)
   const clientRequire = createRequire(new URL('./client-support/package.json', import.meta.url))
   const clientStore = pathToFileURL(clientRequire.resolve('@deepseek-ai/dsh-client-store')).href
   // The host publishes browser source without installing this browser-only dependency.
   registerHooks({ resolve: (specifier, context, next) => next(specifier === '@deepseek-ai/dsh-client-store' ? clientStore : specifier, context) })
-  const hostRoot = dirname(require.resolve('@deepseek-ai/dsh-api-session-controller/package.json'))
+  const hostRoot = hostBase
+    ? join(hostBase, 'dsh-api-session-controller')
+    : dirname(require.resolve('@deepseek-ai/dsh-api-session-controller/package.json'))
   const mgr = await import(pathToFileURL(join(hostRoot, 'lib/types/client/sessions/manager.js')).href)
   SessionManager = mgr.SessionManager
 } catch (error) {
@@ -51,11 +56,14 @@ function row(sessionId, kind = 'cached') {
 class AccessPolicy extends Service {
   constructor(ctx) { super(ctx, 'remoteAccess') }
   allows(resource) {
-    return this.ctx.invocation?.allowed === undefined || this.ctx.invocation.allowed.includes(resource.id)
+    let allowed
+    try { allowed = this.ctx.invocation?.allowed } catch { allowed = undefined }
+    return allowed === undefined || allowed.includes(resource.id)
   }
 }
 
 class ControllerFixture extends Service {
+  static inject = ['remoteAccess']
   constructor(ctx, rows) {
     super(ctx, 'sessionController')
     this.listState = { list: async (signal) => { signal?.throwIfAborted(); return rows } }
